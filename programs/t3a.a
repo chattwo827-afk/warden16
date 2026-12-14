@@ -1,0 +1,6 @@
+; T3a: device I/O - in and out (no protection yet)
+        in 0          ; read a number from port 0 (the "microphone")
+        add one
+        out 2         ; send it to port 2 (the "network")
+        halt
+one:    .data 1 1

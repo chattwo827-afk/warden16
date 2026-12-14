@@ -1,0 +1,8 @@
+; T1a: first test - load, add, store, halt
+      load x
+      add y
+      store z
+      halt
+x:    .data 1 5
+y:    .data 1 7
+z:    .data 1 0

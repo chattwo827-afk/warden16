@@ -1,0 +1,27 @@
+; T4: permission check - allowed device, then blocked device
+        jmp boot
+        .data 1 0
+        .data 1 24        ; trap vector -> handler at 24
+        .data 4 0
+        .data 4 0
+        .data 4 0
+        .data 1 0         ; padding up to address 16
+        .data 1 128       ; mask port 0 (mic)
+        .data 1 64        ; mask port 1 (camera)
+        .data 1 32        ; mask port 2 (network)
+        .data 1 16        ; mask port 3 (disk)
+        .data 1 8
+        .data 1 4
+        .data 1 2
+        .data 1 1
+handler: rdcause          ; address 24
+        out 3             ; print the cause
+        halt
+boot:   load perms
+        setdpr            ; only network allowed
+        user              ; drop to user mode
+        in 2              ; network: allowed
+        out 2
+        in 0              ; mic: blocked -> trap
+        halt              ; must never run
+perms:  .data 1 32

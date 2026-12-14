@@ -1,0 +1,20 @@
+; T1b: loops and branches - sub, jmp, jz, jn
+; counts n down from 3 to 0, adding 2 each round -> total = 6
+loop:   load n
+        jz done          ; n is 0? -> leave the loop
+        sub one
+        store n          ; n = n - 1
+        load total
+        add two
+        store total      ; total = total + 2
+        jmp loop         ; go round again
+done:   load neg
+        jn ok            ; -1 is negative -> should jump
+        halt             ; reached only if jn is broken
+ok:     load total
+        halt             ; ACC should be 6
+n:      .data 1 3
+one:    .data 1 1
+two:    .data 1 2
+total:  .data 1 0
+neg:    .data 1 -1

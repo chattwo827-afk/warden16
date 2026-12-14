@@ -1,0 +1,35 @@
+; T1c: remaining ISA - loadi, ldi, inc, dec, and, not, clr
+        ldi 4
+        store count       ; count = 4
+        ldi 0
+        store sum         ; sum = 0
+        ldi arr
+        store ptr         ; ptr = address of arr
+loop:   loadi ptr         ; acc = the value ptr points to
+        add sum
+        store sum
+        load ptr
+        inc
+        store ptr         ; ptr = ptr + 1
+        load count
+        dec
+        store count
+        jz done
+        jmp loop
+done:   load sum
+        out 2             ; 5 + 10 + 15 + 20 = 50
+        and mask
+        out 2             ; 50 AND 15 = 2
+        not
+        out 2             ; NOT 2 = -3
+        clr
+        out 2             ; 0
+        halt
+arr:    .data 1 5
+        .data 1 10
+        .data 1 15
+        .data 1 20
+mask:   .data 1 15
+count:  .data 1 0
+sum:    .data 1 0
+ptr:    .data 1 0

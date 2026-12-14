@@ -1,0 +1,32 @@
+; T6: syscall - blocked mic, ask the OS, mic granted
+        jmp boot
+        .data 1 0
+        .data 1 24        ; trap vector    -> trap handler at 24
+        .data 1 27        ; syscall vector -> syscall handler at 27
+        .data 4 0
+        .data 4 0
+        .data 4 0         ; padding up to address 16
+        .data 1 128       ; mask port 0 (mic)
+        .data 1 64        ; mask port 1 (camera)
+        .data 1 32        ; mask port 2 (network)
+        .data 1 16        ; mask port 3 (disk)
+        .data 1 8
+        .data 1 4
+        .data 1 2
+        .data 1 1
+trap:   rdcause           ; address 24
+        out 3             ; print the cause
+        iret
+sys:    load micnet       ; address 27 - OS approves the request
+        setdpr            ; mic + network now allowed
+        iret
+boot:   load perms
+        setdpr            ; only network allowed
+        user
+        in 0              ; mic: blocked -> prints 0
+        syscall 0         ; ask the OS for the mic
+        in 0              ; mic: now allowed -> asks for input
+        out 2             ; send it over the network
+        halt
+perms:  .data 1 32
+micnet: .data 1 160
