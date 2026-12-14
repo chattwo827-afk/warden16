@@ -1,0 +1,94 @@
+## main: load blocklist through the write port
+circuit main
+set CAM_WE 1
+set CAM_ADDR 0
+set DATA 4660
+pulse CLK
+set CAM_ADDR 1
+set DATA 1001
+pulse CLK
+set CAM_ADDR 2
+set DATA 7777
+pulse CLK
+set CAM_ADDR 3
+set DATA 900
+pulse CLK
+set CAM_ADDR 4
+set DATA 0
+pulse CLK
+set CAM_ADDR 5
+set DATA 2024
+pulse CLK
+set CAM_ADDR 6
+set DATA 900
+pulse CLK
+set CAM_ADDR 7
+set DATA 0
+pulse CLK
+set CAM_WE 0
+## main: LOOKUP (same table and queries as CPUSim T7)
+set ACC 7777
+expect LOOKUP 3
+expect HIT 1
+expect SLOT 2
+set ACC 1234
+expect LOOKUP 0
+expect HIT 0
+set ACC 4660
+expect LOOKUP 1
+expect HIT 1
+expect SLOT 0
+set ACC 900
+expect LOOKUP 4
+expect HIT 1
+expect SLOT 3
+## main: protection (DPR = 0x20 loaded by clock, user mode)
+set DATA 32
+set DPR_WE 1
+pulse CLK
+set DPR_WE 0
+expect DPR_Q 32
+set MODE_IN 0
+set MODE_WE 1
+pulse CLK
+set MODE_WE 0
+expect MODE_Q 0
+set IRHI 244
+set IO 1
+set PORT 2
+expect ALLOW 1
+expect TRAP 0
+set PORT 0
+expect TRAP 1
+expect CAUSE 0
+set IO 0
+set IRHI 247
+expect TRAP 1
+expect CAUSE 255
+## main: kernel mode, DPR = 0, IN 0
+set DATA 0
+set DPR_WE 1
+pulse CLK
+set DPR_WE 0
+set MODE_IN 1
+set MODE_WE 1
+pulse CLK
+set MODE_WE 0
+set IRHI 244
+set IO 1
+set PORT 0
+expect ALLOW 1
+## main: ALU
+set ACC 5
+set ALU_B 7
+set ALU_OP 0
+expect ALU_R 12
+expect C 0
+expect V 0
+set ACC 50
+set ALU_B 15
+set ALU_OP 2
+expect ALU_R 2
+set ACC 2
+set ALU_OP 3
+expect ALU_R 65533

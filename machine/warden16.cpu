@@ -157,14 +157,31 @@
 	<Set name="mar=2" register="model.module.Register358fc348" start="0" numBits="12" value="2" id="model.microinstruction.CpusimSet3158678f" />
 	<Set name="mar=3" register="model.module.Register358fc348" start="0" numBits="12" value="3" id="model.microinstruction.CpusimSet2b9f00c2" />
 
-	<!--............. test ..........................-->
+		<Set name="mar=32" register="model.module.Register358fc348" start="0" numBits="12" value="32" id="model.microinstruction.W16SetMar32" />
+	<Set name="mar=33" register="model.module.Register358fc348" start="0" numBits="12" value="33" id="model.microinstruction.W16SetMar33" />
+	<Set name="mar=34" register="model.module.Register358fc348" start="0" numBits="12" value="34" id="model.microinstruction.W16SetMar34" />
+	<Set name="mar=35" register="model.module.Register358fc348" start="0" numBits="12" value="35" id="model.microinstruction.W16SetMar35" />
+	<Set name="mar=36" register="model.module.Register358fc348" start="0" numBits="12" value="36" id="model.microinstruction.W16SetMar36" />
+	<Set name="mar=37" register="model.module.Register358fc348" start="0" numBits="12" value="37" id="model.microinstruction.W16SetMar37" />
+	<Set name="mar=38" register="model.module.Register358fc348" start="0" numBits="12" value="38" id="model.microinstruction.W16SetMar38" />
+	<Set name="mar=39" register="model.module.Register358fc348" start="0" numBits="12" value="39" id="model.microinstruction.W16SetMar39" />
+	<Set name="acc=1" register="model.module.Register58103f7c" start="0" numBits="16" value="1" id="model.microinstruction.W16SetAcc1" />
+	<Set name="acc=2" register="model.module.Register58103f7c" start="0" numBits="16" value="2" id="model.microinstruction.W16SetAcc2" />
+	<Set name="acc=3" register="model.module.Register58103f7c" start="0" numBits="16" value="3" id="model.microinstruction.W16SetAcc3" />
+	<Set name="acc=4" register="model.module.Register58103f7c" start="0" numBits="16" value="4" id="model.microinstruction.W16SetAcc4" />
+	<Set name="acc=5" register="model.module.Register58103f7c" start="0" numBits="16" value="5" id="model.microinstruction.W16SetAcc5" />
+	<Set name="acc=6" register="model.module.Register58103f7c" start="0" numBits="16" value="6" id="model.microinstruction.W16SetAcc6" />
+	<Set name="acc=7" register="model.module.Register58103f7c" start="0" numBits="16" value="7" id="model.microinstruction.W16SetAcc7" />
+	<Set name="acc=8" register="model.module.Register58103f7c" start="0" numBits="16" value="8" id="model.microinstruction.W16SetAcc8" />
+<!--............. test ..........................-->
 	<Test name="if(acc!=0)skip1" register="model.module.Register58103f7c" start="0" numBits="16" comparison="NE" value="0" omission="1" id="model.microinstruction.Test1e97424e" />
 	<Test name="if(acc&gt;=0)skip1" register="model.module.Register58103f7c" start="0" numBits="1" comparison="EQ" value="0" omission="1" id="model.microinstruction.Test41035aa2" />
 	<Test name="if(kernel)skip21" register="model.module.Register53529503" start="5" numBits="1" comparison="EQ" value="1" omission="21" id="model.microinstruction.Test84dde90" />
 	<Test name="if(kernel)skips15" register="model.module.Register53529503" start="5" numBits="1" comparison="EQ" value="1" omission="15" id="model.microinstruction.Test7a5bb409" />
 	<Test name="if(msk!=0)skip15" register="model.module.Register55e4c967" start="0" numBits="8" comparison="NE" value="0" omission="15" id="model.microinstruction.Test5e7a1c3e" />
 
-	<!--............. increment .....................-->
+		<Test name="if(u!=0)skip2" register="model.module.Register6857e4b0" start="0" numBits="16" comparison="NE" value="0" omission="2" id="model.microinstruction.W16TestU" />
+<!--............. increment .....................-->
 	<Increment name="acc +1" register="model.module.Register58103f7c" overflowBit="model.module.ConditionBit1861c07" carryBit="model.module.ConditionBit3ef364c1" delta="1" id="model.microinstruction.Increment4076dc15" />
 	<Increment name="acc -1" register="model.module.Register58103f7c" overflowBit="model.module.ConditionBit1861c07" carryBit="model.module.ConditionBit3ef364c1" delta="-1" id="model.microinstruction.Increment43b61316" />
 	<Increment name="pc +1" register="model.module.Register5689b72d" delta="1" id="model.microinstruction.Increment5f78b19" />
@@ -183,7 +200,8 @@
 	<Arithmetic name="acc + mdr" type="ADD" source1="model.module.Register58103f7c" source2="model.module.Register7bf8c38a" destination="model.module.Register58103f7c" overflowBit="model.module.ConditionBit1861c07" carryBit="model.module.ConditionBit3ef364c1" id="model.microinstruction.Arithmetic34b0f235" />
 	<Arithmetic name="acc - mdr" type="SUBTRACT" source1="model.module.Register58103f7c" source2="model.module.Register7bf8c38a" destination="model.module.Register58103f7c" overflowBit="model.module.ConditionBit1861c07" carryBit="model.module.ConditionBit3ef364c1" id="model.microinstruction.Arithmetic7656e0a6" />
 
-	<!--............. branch ........................-->
+		<Arithmetic name="t - mdr" type="SUBTRACT" source1="model.module.Register48f9609b" source2="model.module.Register7bf8c38a" destination="model.module.Register6857e4b0" id="model.microinstruction.W16SubTU" />
+<!--............. branch ........................-->
 	<!-- none -->
 
 	<!--............. transferRtoR ..................-->
@@ -206,7 +224,8 @@
 	<TransferRtoR name="sp -&gt; mar" source="model.module.Register1d57bb37" srcStartBit="0" dest="model.module.Register358fc348" destStartBit="0" numBits="12" id="model.microinstruction.TransferRtoR2c20da0a" />
 	<TransferRtoR name="sr -&gt; mdr" source="model.module.Register53529503" srcStartBit="0" dest="model.module.Register7bf8c38a" destStartBit="8" numBits="8" id="model.microinstruction.TransferRtoR316043a" />
 
-	<!--............. transferRtoA ..................-->
+		<TransferRtoR name="acc -&gt; t" source="model.module.Register58103f7c" srcStartBit="0" dest="model.module.Register48f9609b" destStartBit="0" numBits="16" id="model.microinstruction.W16AccToT" />
+<!--............. transferRtoA ..................-->
 	<!-- none -->
 
 	<!--............. transferAtoR ..................-->
@@ -249,6 +268,59 @@
 
 	<!--............. machine instructions ..........-->
 
+	<MachineInstruction name="lookup" opcode="a000" instructionFormat="opfull" assemblyFormat="opfull" instructionColors="#e9c5e3" assemblyColors="#e9c5e3" >
+		<Microinstruction microRef="model.microinstruction.W16AccToT" />
+		<Microinstruction microRef="model.microinstruction.W16SetMar32" />
+		<Microinstruction microRef="model.microinstruction.MemoryAccess22b2477" />
+		<Microinstruction microRef="model.microinstruction.W16SubTU" />
+		<Microinstruction microRef="model.microinstruction.W16TestU" />
+		<Microinstruction microRef="model.microinstruction.W16SetAcc1" />
+		<Microinstruction microRef="model.microinstruction.End2bc897b5" />
+		<Microinstruction microRef="model.microinstruction.W16SetMar33" />
+		<Microinstruction microRef="model.microinstruction.MemoryAccess22b2477" />
+		<Microinstruction microRef="model.microinstruction.W16SubTU" />
+		<Microinstruction microRef="model.microinstruction.W16TestU" />
+		<Microinstruction microRef="model.microinstruction.W16SetAcc2" />
+		<Microinstruction microRef="model.microinstruction.End2bc897b5" />
+		<Microinstruction microRef="model.microinstruction.W16SetMar34" />
+		<Microinstruction microRef="model.microinstruction.MemoryAccess22b2477" />
+		<Microinstruction microRef="model.microinstruction.W16SubTU" />
+		<Microinstruction microRef="model.microinstruction.W16TestU" />
+		<Microinstruction microRef="model.microinstruction.W16SetAcc3" />
+		<Microinstruction microRef="model.microinstruction.End2bc897b5" />
+		<Microinstruction microRef="model.microinstruction.W16SetMar35" />
+		<Microinstruction microRef="model.microinstruction.MemoryAccess22b2477" />
+		<Microinstruction microRef="model.microinstruction.W16SubTU" />
+		<Microinstruction microRef="model.microinstruction.W16TestU" />
+		<Microinstruction microRef="model.microinstruction.W16SetAcc4" />
+		<Microinstruction microRef="model.microinstruction.End2bc897b5" />
+		<Microinstruction microRef="model.microinstruction.W16SetMar36" />
+		<Microinstruction microRef="model.microinstruction.MemoryAccess22b2477" />
+		<Microinstruction microRef="model.microinstruction.W16SubTU" />
+		<Microinstruction microRef="model.microinstruction.W16TestU" />
+		<Microinstruction microRef="model.microinstruction.W16SetAcc5" />
+		<Microinstruction microRef="model.microinstruction.End2bc897b5" />
+		<Microinstruction microRef="model.microinstruction.W16SetMar37" />
+		<Microinstruction microRef="model.microinstruction.MemoryAccess22b2477" />
+		<Microinstruction microRef="model.microinstruction.W16SubTU" />
+		<Microinstruction microRef="model.microinstruction.W16TestU" />
+		<Microinstruction microRef="model.microinstruction.W16SetAcc6" />
+		<Microinstruction microRef="model.microinstruction.End2bc897b5" />
+		<Microinstruction microRef="model.microinstruction.W16SetMar38" />
+		<Microinstruction microRef="model.microinstruction.MemoryAccess22b2477" />
+		<Microinstruction microRef="model.microinstruction.W16SubTU" />
+		<Microinstruction microRef="model.microinstruction.W16TestU" />
+		<Microinstruction microRef="model.microinstruction.W16SetAcc7" />
+		<Microinstruction microRef="model.microinstruction.End2bc897b5" />
+		<Microinstruction microRef="model.microinstruction.W16SetMar39" />
+		<Microinstruction microRef="model.microinstruction.MemoryAccess22b2477" />
+		<Microinstruction microRef="model.microinstruction.W16SubTU" />
+		<Microinstruction microRef="model.microinstruction.W16TestU" />
+		<Microinstruction microRef="model.microinstruction.W16SetAcc8" />
+		<Microinstruction microRef="model.microinstruction.End2bc897b5" />
+		<Microinstruction microRef="model.microinstruction.CpusimSet43bd9bb9" />
+		<Microinstruction microRef="model.microinstruction.End2bc897b5" />
+	</MachineInstruction>
 	<MachineInstruction name="clr" opcode="fe00" instructionFormat="opfull" assemblyFormat="opfull" instructionColors="#e9c5e3" assemblyColors="#e9c5e3" >
 		<Microinstruction microRef="model.microinstruction.CpusimSet43bd9bb9" />
 		<Microinstruction microRef="model.microinstruction.End2bc897b5" />

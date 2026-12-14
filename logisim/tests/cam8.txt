@@ -1,0 +1,52 @@
+## CAM8 (T7 table)
+circuit CAM8
+set WE 1
+set WADDR 0
+set WDATA 4660
+pulse CLK
+set WADDR 1
+set WDATA 1001
+pulse CLK
+set WADDR 2
+set WDATA 7777
+pulse CLK
+set WADDR 3
+set WDATA 900
+pulse CLK
+set WADDR 4
+set WDATA 0
+pulse CLK
+set WADDR 5
+set WDATA 2024
+pulse CLK
+set WADDR 6
+set WDATA 900
+pulse CLK
+set WADDR 7
+set WDATA 0
+pulse CLK
+set WE 0
+set WDATA 12345
+pulse CLK
+set QUERY 7777
+expect HIT 1
+expect RESULT 3
+expect SLOT 2
+set QUERY 1234
+expect HIT 0
+expect RESULT 0
+set QUERY 4660
+expect HIT 1
+expect RESULT 1
+expect SLOT 0
+set QUERY 900
+expect HIT 1
+expect RESULT 4
+expect SLOT 3
+set QUERY 2024
+expect HIT 1
+expect RESULT 6
+expect SLOT 5
+set QUERY 12345
+expect HIT 0
+expect RESULT 0
